@@ -1,26 +1,46 @@
-# Thư mục node_modules chứa các package được cài đặt, không cần đưa vào Git
+# Dependencies
 node_modules/
 
-# Các tệp log
-*.log
-
-# Các tệp cấu hình IDE như VSCode, JetBrains, v.v.
-.vscode/
-.idea/
-
-# Các tệp môi trường như .env chứa thông tin nhạy cảm
+# Environment files
 .env
+.env.*
+!.env.example
 
-# Các tệp tạm thời của hệ thống, ví dụ như macOS
-.DS_Store
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
 
-# Các tệp build của dự án (nếu có)
+# Runtime files
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage / test output
+coverage/
+.nyc_output/
+
+# Build output
 dist/
 build/
 
-# Các tệp tạm thời của hệ điều hành
+# Caches / temp
+.cache/
+tmp/
+temp/
+
+# Upload / generated files (if used)
+uploads/
+
+# OS files
+.DS_Store
 Thumbs.db
 
-# Các tệp phụ trợ của editor
+# Editor / IDE files
+.vscode/
+.idea/
 *.swp
 *.swo

@@ -20,9 +20,6 @@ exports.createPaymentLink = asyncHandler(async (req, res) => {
   const currentUser = req.user.user;
   const { certificateId } = req.body;
 
-  console.log("Backend: Certificate ID khi thanh toán:", certificateId);
-  console.log("Backend: User thanh toán:", currentUser);
-
   const certificate = await Certificate.findById(certificateId);
   if (!certificate) {
     return res.status(404).json({ message: "Chứng chỉ không tồn tại" });
@@ -57,7 +54,6 @@ exports.createPaymentLink = asyncHandler(async (req, res) => {
 
   try {
     const paymentLink = await payOs.createPaymentLink(order);
-    console.log("Payment Link Response:", paymentLink);
 
     const certificatePurchase = new CertificatePurchase({
       userId: currentUser._id,
@@ -148,10 +144,6 @@ exports.cancelPayment = asyncHandler(async (req, res) => {
 exports.createPaymentLinkForOrganization = asyncHandler(async (req, res) => {
   const currentUser = req.user.user;
 
-  console.log('---- PHẦN THANH TOÁN TỔ CHỨC ----');
-
-  console.log("User đang thanh toán:", currentUser.fullname);
-
   try {
 
     const order = {
@@ -170,11 +162,9 @@ exports.createPaymentLinkForOrganization = asyncHandler(async (req, res) => {
       buyerPhone: currentUser.phone || "0123456789",
       returnUrl: `${process.env.CLIENT_URL}/payment-org-success/`,
       cancelUrl: `${process.env.CLIENT_URL}/payment-org-cancel/`,
-      description: "Thanh toán gói dịch vụ", // Max 25 characters
-      expiredAt: Math.floor(Date.now() / 1000) + 24 * 60 * 60, // 24 hours from now
+      description: "Thanh toán gói dịch vụ",
+      expiredAt: Math.floor(Date.now() / 1000) + 24 * 60 * 60, 
     };
-
-    console.log(`Order của tổ chức: ${JSON.stringify(order)}`);
 
     const paymentLink = await payOs.createPaymentLink(order);
 
@@ -214,8 +204,6 @@ exports.createPaymentLinkForOrganization = asyncHandler(async (req, res) => {
       expiredAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000), // 30 days from now
       status: "not paid",
     });
-
-    console.log(`Gói dịch vụ: ${JSON.stringify(organizationSubscription)}`);
 
     await organizationSubscription.save();
 

@@ -282,7 +282,7 @@ exports.calculateAllMonthsRevenue = asyncHandler(async (req, res) => {
           },
           averagePricePerCertificate:
             totalCertificates > 0 ? totalYearlyRevenue / totalCertificates : 0,
-          // ✅ Thêm thống kê chi tiết
+          // Thống kê chi tiết
           revenueDistribution: {
             monthsWithRevenue: monthlyRevenueResults.filter(
               (m) => m.revenue > 0

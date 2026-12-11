@@ -10,8 +10,6 @@ exports.getAssignEvent = asyncHandler(async (req, res) => {
 
   const events = await Event.find({
     assignChecker: currentUser._id,
-    // status: "active",
-    // adminStatus: "approved",
   });
 
   if (!events) {
@@ -33,8 +31,6 @@ exports.getVolunteerByEventId = asyncHandler(async (req, res) => {
 
   const currentAssignEvent = await Event.findOne({
     assignChecker: currentUser._id,
-    // status: "active",
-    // adminStatus: "approved",
   });
 
   if (!currentAssignEvent) {
@@ -88,8 +84,6 @@ exports.takeAttendance = asyncHandler(async (req, res) => {
 
   const currentEvent = await Event.findOne({
     assignChecker: currentUser._id,
-    // status: "active",
-    // adminStatus: "approved",
   });
 
   if (!currentEvent) {
@@ -110,8 +104,6 @@ exports.takeAttendance = asyncHandler(async (req, res) => {
 
   const currentOrganization = await Organization.findOne({
     _id: currentEvent.organizationId,
-    // adminStatus: "approved",
-    // organizationStatus: "active",
   });
 
   if (!currentOrganization) {
@@ -185,9 +177,6 @@ exports.takeAttendance = asyncHandler(async (req, res) => {
 });
 
 exports.takeAbsent = asyncHandler(async (req, res) => {
-  // Check attendance
-  // set status -> absent, level rating, message
-  // - 15 diem
 
   const currentUser = req.user.user;
 
@@ -222,9 +211,6 @@ exports.takeAbsent = asyncHandler(async (req, res) => {
     }
   );
 
-  console.log(
-    `--- Đã update trạng thái điểm danh cho người dùng ${userId} thành 'absent' ---`
-  );
 
   const memberJoin = await User.findOne({
     _id: userId,
@@ -237,7 +223,6 @@ exports.takeAbsent = asyncHandler(async (req, res) => {
     });
   }
 
-  // Update reputation point and status
   await User.findOneAndUpdate(
     { _id: userId },
     {
@@ -251,9 +236,6 @@ exports.takeAbsent = asyncHandler(async (req, res) => {
     }
   );
 
-  console.log(
-    `--- Đã cập nhật điểm danh cho người dùng ${userId} thành 'absent' và trừ 15 điểm danh tiếng ---`
-  );
   return res.status(200).json({
     status: "success",
     message: "Đã điểm danh vắng mặt thành công",

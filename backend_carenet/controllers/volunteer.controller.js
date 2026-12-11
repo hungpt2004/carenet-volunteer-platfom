@@ -18,7 +18,6 @@ exports.createHobbies = asyncHandler(async (req, res) => {
     });
   }
 
-  // Nếu formData là chuỗi, tách nó thành mảng
   if (typeof formData === "string") {
     formData = formData.split(",").map((hobby) => hobby.trim()); // Tách và loại bỏ khoảng trắng thừa
   }
@@ -140,9 +139,6 @@ exports.getUserFollowRole = asyncHandler(async (req, res) => {
 exports.createQuestionRequest = asyncHandler(async (req, res) => {
   const currentUser = req.user.user;
   const { problemContent, receiveId } = req.body;
-
-  console.log('Câu hỏi đặt ra là :', problemContent);
-  console.log('Người nhận câu hỏi là :', receiveId);
 
   if (!problemContent) {
     return res.status(400).json({
