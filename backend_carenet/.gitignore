@@ -1,5 +1,7 @@
 # Dependencies
 node_modules/
+data.js
+fullSchema.js
 
 # Environment files
 .env
